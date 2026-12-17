@@ -1,0 +1,25 @@
+services:
+  mcp-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:3333:3333"
+    environment:
+      MCP_TRANSPORT: http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "3333"
+      MCP_READONLY_TOKEN: demo-readonly-token-change-me
+      MCP_ADMIN_TOKEN: demo-admin-token-change-me
+      MCP_OPERATOR_SECRET: demo-operator-secret-change-me
+      MCP_ALLOWED_ORIGINS: http://localhost:3333,http://127.0.0.1:3333
+      MCP_RATE_LIMIT_MAX: "30"
+      MCP_RATE_LIMIT_WINDOW_MS: "60000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    restart: unless-stopped

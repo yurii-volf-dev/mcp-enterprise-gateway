@@ -1,0 +1,38 @@
+{
+  "name": "mcp-enterprise-gateway",
+  "version": "1.0.0",
+  "description": "Zero-dependency production Model Context Protocol (MCP) gateway in TypeScript & Node.js v24 with stdio + Streamable HTTP transports, RBAC profiles, sliding-window rate limiting, sandboxed tools, redacted audit logs, and SHA-256 payload-bound human approval gates.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Yurii Volf <yurii.volf.dev@gmail.com>",
+  "homepage": "https://yuriivolf.dev",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "mcp-enterprise-gateway": "./dist/src/index.js"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start:stdio": "node dist/src/index.js --transport stdio",
+    "start:http": "node dist/src/index.js --transport http",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "typescript",
+    "nodejs",
+    "rbac",
+    "human-in-the-loop",
+    "security-gateway"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.3"
+  }
+}
